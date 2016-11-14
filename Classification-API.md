@@ -21,6 +21,8 @@ Each current and historic session should get its own **page** object in the page
 
 For best results, include a page in the pages array with id set to "baseline" and baseline request/response data as an entry object with pageref set to "baseline". Baseline pages give classifiers an idea of what the page is supposed to look like. They should be captured around the same time as the request you are attempting to classify and captured from an "assumed to be good" web server, meaning a web server running in a country having no known censorship. 
 
+The block page classifier requires baseline request/response data.
+
 ### Basic Example
 
 #### HTTP request
@@ -206,6 +208,8 @@ The root object of an HTTP Archive. It contains the pages and entities arrays.
 
 This object represents list of exported pages. In the context of classifurlr, they should all be to the same web page though they can be from different times and ASNs.
 
+Baseline data should be sent with the page id "baseline".
+
 Historic data can be sent and may be useful to some classifiers.
 
 **startedDateTime**
@@ -224,7 +228,7 @@ Multiple entries with different URLs from a single session (page) can also be se
 
 **pageref**
 
-Reference to the parent page's id. Optional and can be left out if there is only one page in the submission, e.g., no historic data.
+Reference to the parent page's id. Optional and can be left out if there is only one page in the submission, e.g., no baseline or historic data.
 
 **startedDateTime**
 
