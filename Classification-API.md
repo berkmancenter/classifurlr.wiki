@@ -12,8 +12,8 @@ POSTs to /classify should have the Content-Type: application/json.
 The content should follow the [HTTP Archive (HAR) specification](http://www.softwareishard.com/blog/har-12-spec/) with the addition of:
 
 * an "_asn" attribute in each request object
-* "_raw" & "_screenshot" attributes in each response.content object
-* an optional "_error" attribute in each response object if an error was encountered while making the request
+* a "_screenshot" attribute in each response.content object
+* an "_error" attribute in each response object if an error was encountered while making the request
 
 Each current and historic session should get its own **page** object in the pages array. Even though they will all have the same URL, for the purposes of classification, a session from a different time is a different page in this spec.
 
@@ -83,7 +83,7 @@ The block page classifier requires baseline request/response data.
             "content": {
               "size": 37120,
               "mimeType": "text/html",
-              "_raw": "<!DOCTYPE html><html><head><title>Berkman Klein Center for Internet and society</title></head><body>...</body></html>",
+              "text": "<!DOCTYPE html><html><head><title>Berkman Klein Center for Internet and society</title></head><body>...</body></html>",
               "_screenshot": "data:image/png;base64,iVBOR...=="
             },
             "headersSize": 77,
@@ -137,7 +137,7 @@ The block page classifier requires baseline request/response data.
             "content": {
               "size": 37120,
               "mimeType": "text/html",
-              "_raw": "<!DOCTYPE html><html><head><title>Berkman Klein Center for Internet and society</title></head><body>...</body></html>",
+              "text": "<!DOCTYPE html><html><head><title>Berkman Klein Center for Internet and society</title></head><body>...</body></html>",
               "_screenshot": "data:image/png;base64,iVBOR...=="
             },
             "headersSize": 77,
@@ -332,7 +332,7 @@ List of response cookie objects, each containing at least name and value attribu
 
 This object describes details about response content.
 
-The following four attributes (size, mimeType, _raw, & _screenshot) are part of the content object.
+The following four attributes (size, mimeType, text, & _screenshot) are part of the content object.
 
 **content.size**
 
@@ -342,7 +342,7 @@ Length of the returned content in bytes. Should be equal to response.bodySize if
 
 MIME type of the response text (value of the Content-Type response header). The charset attribute of the MIME type is included (if available).
 
-**content._raw**
+**content.text**
 
 The full HTML of response body if the mimeType is HTML.
 
@@ -431,7 +431,7 @@ Only pertinent attributes are shown.
             "content": {
               "size": 37120,
               "mimeType": "text/html",
-              "_raw": "<!DOCTYPE html><html><head><title>Berkman Klein Center for Internet and society</title></head><body>...</body></html>",
+              "text": "<!DOCTYPE html><html><head><title>Berkman Klein Center for Internet and society</title></head><body>...</body></html>",
             }
           }
         } ]
