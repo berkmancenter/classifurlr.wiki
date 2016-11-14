@@ -15,7 +15,11 @@ The content should follow the [HTTP Archive (HAR) specification](http://www.soft
 * "_raw" & "_screenshot" attributes in each response.content object
 * an optional "_error" attribute in each response object if an error was encountered while making the request
 
-Each current and historic session should get its own page object in the pages array. Even though they will all have the same URL, for the purposes of classification, a session from a different time is a different page in this spec.
+Each current and historic session should get its own **page** object in the pages array. Even though they will all have the same URL, for the purposes of classification, a session from a different time is a different page in this spec.
+
+**Baseline pages**
+
+For best results, include a page in the pages array with id set to "baseline" and baseline request/response data as an entry object with pageref set to "baseline". Baseline pages give classifiers an idea of what the page is supposed to look like. They should be captured around the same time as the request you are attempting to classify and captured from an "assumed to be good" web server, meaning a web server running in a country having no known censorship. 
 
 ### Basic Example
 
