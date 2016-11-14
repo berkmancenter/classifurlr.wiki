@@ -477,41 +477,26 @@ Only pertinent attributes are shown.
         } ]
       }
 
-Query for Classifiers
----------------------
+Classifiers
+-----------
 
-Send a GET request to /classifiers for a list of all classifiers in the system.
+There are currently two classifiers which Classifurlr uses to determine if a page is up or down.
 
-### Example
+Each classifier has default weight which can be overridden in requests to /classify (see below).
 
-#### HTTP request
+### Status Code Classifier
 
-    GET /classifiers HTTP/1.1
+The Status Code Classifier is entirely based on the status code of the final response after following redirects.
 
-#### HTTP response
+    **Type**: StatusCodeClassifier
+    **Default Weight**: 0.6
 
-    HTTP/1.1 200 OK
-    Content-Type: application/json
+### Block Page Classifier
 
-    {
-      "data": [ {
-        "type": "StatusCodeClassifier",
-        "defaultWeight": 0.6
-      }, {
-        "type": "BlockPageClassifier",
-        "defaultWeight": 1.0
-      } ]
-    }
+The Block Page Classifier is based on comparisons to known block pages and is an implementation of the methods described in this research paper by Georgia Tech and Stony Brook University: https://www.cs.princeton.edu/~bj6/papers/imc2014-blockpage-detection.pdf
 
-### classifier response attributes
-
-**name**
-
-The name of the classifier. Set by Classifurlr, it can be used to reference a specific classifier by name when providing custom weights or feedback.
-
-**defaultWeight**
-
-The default weight given to this classifier. It can be overridden in requests to /classify (see below).
+    **Type**: BlockPageClassifier
+    **Default Weight**: 1.0
 
 Custom weights
 --------------
