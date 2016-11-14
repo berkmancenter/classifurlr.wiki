@@ -37,7 +37,11 @@ For best results, include a page in the pages array with id set to "baseline" an
             "startedDateTime": "2016-08-10T18:46:56.902Z",
             "id": "page_1",
             "title": "http://cyber.law.harvard.edu/"
-          }
+          }, {
+            "startedDateTime": "2016-08-10T20:37:12.505Z",
+            "id": "baseline",
+            "title": "http://cyber.law.harvard.edu/"
+          }         
         ],
         "entries": [ {
           "pageref": "page_1",
@@ -90,6 +94,61 @@ For best results, include a page in the pages array with id set to "baseline" an
             "send": 0.09600003249940059,
             "wait": 16.833000001497602,
             "receive": 1.789000001735996
+          },
+          "serverIPAddress": "128.103.64.74",
+          "_certificates": []
+        }, {
+          "pageref": "baseline",
+          "startedDateTime": "2016-08-10T20:37:12.505Z",
+          "time": 10.799999956041574,
+          "time": 10.523541888804545,
+          "request": {
+            "_asn": "701",
+            "method": "GET",
+            "url": "http://cyber.law.harvard.edu/",
+            "httpVersion": "HTTP/1.1",
+            "headers": [ {
+              "name": "Accept",
+              "value": "text/html"
+            }, {
+              "name": "Accept-Language",
+              "value": "en-US,en"
+            }, {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 AppleWebKit/537 Chrome/41.0"
+            } ],
+            "cookies": [],
+            "headersSize": 103,
+            "bodySize": 0
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "httpVersion": "HTTP/1.1",
+            "headers": [ {
+              "name": "Cache-Control",
+              "value": "public, max-age=3600"
+            }, {
+              "name": "Content-Type",
+              "value": "text/html; charset=UTF-8"
+            } ],
+            "cookies": [],
+            "content": {
+              "size": 37120,
+              "mimeType": "text/html",
+              "_raw": "<!DOCTYPE html><html><head><title>Berkman Klein Center for Internet and society</title></head><body>...</body></html>",
+              "_screenshot": "data:image/png;base64,iVBOR...=="
+            },
+            "headersSize": 77,
+            "bodySize": 8548,
+            "_errors": []
+          },
+          "cache": {},
+          "timings": {
+            "connect": 2.5486431237370,
+            "send": 0.07200003249940059,
+            "wait": 5.9472002301497602,
+            "receive": 0.954800001735996
           },
           "serverIPAddress": "128.103.64.74",
           "_certificates": []
