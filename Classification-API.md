@@ -100,7 +100,6 @@ For best results, include a page in the pages array with id set to "baseline" an
         }, {
           "pageref": "baseline",
           "startedDateTime": "2016-08-10T20:37:12.505Z",
-          "time": 10.799999956041574,
           "time": 10.523541888804545,
           "request": {
             "_asn": "701",
