@@ -486,17 +486,19 @@ Each classifier has default weight which can be overridden in requests to /class
 
 ### Status Code Classifier
 
-The Status Code Classifier is entirely based on the status code of the final response after following redirects.
+**Type**: StatusCodeClassifier
 
-    **Type**: StatusCodeClassifier
-    **Default Weight**: 0.6
+**Default Weight**: 0.6
+
+The Status Code Classifier is entirely based on the status code of the final response after following redirects.
 
 ### Block Page Classifier
 
-The Block Page Classifier is based on comparisons to known block pages and is an implementation of the methods described in this research paper by Georgia Tech and Stony Brook University: https://www.cs.princeton.edu/~bj6/papers/imc2014-blockpage-detection.pdf
+**Type**: BlockPageClassifier
 
-    **Type**: BlockPageClassifier
-    **Default Weight**: 1.0
+**Default Weight**: 1.0
+
+The Block Page Classifier is based on comparisons to known block pages and is an implementation of the methods described in this research paper by Georgia Tech and Stony Brook University: https://www.cs.princeton.edu/~bj6/papers/imc2014-blockpage-detection.pdf
 
 Custom weights
 --------------
