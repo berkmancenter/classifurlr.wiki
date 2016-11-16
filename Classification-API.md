@@ -3,7 +3,7 @@ This API allows any third party to submit HTTP transaction data (request/respons
 Classifurlr uses many classification modules together in order to make a determination. Some modules can use machine learning and user feedback to improve.
 
 Query for classification
-------------------------
+========================
 
 Send POST requests to /classify to let us know that you would like a classification of one or more transactions with a URL. Send as much data as you have (including historic data) because each classification module will use what it can.
 
@@ -23,9 +23,9 @@ For best results, include a page in the pages array with id set to "baseline" an
 
 The block page classifier requires baseline request/response data.
 
-### Basic Example
+## Basic example
 
-#### HTTP request
+### HTTP request
 
     POST /classify HTTP/1.1
     Content-Type: application/json
@@ -157,54 +157,55 @@ The block page classifier requires baseline request/response data.
       }
     }
 
-#### HTTP response
+### HTTP response
 
     HTTP/1.1 201 Created
     Content-Type: application/json
-
-      {
-        "data": {
-          "type": "classifications",
-          "id": "1134",
-          "attributes": {
-            "status": "up",
-            "statusConfidence": 1.0
-          },
-          "relationships": {
-            "classifiers": {
-              "data": [
-                { "type": "StatusCodeClassifier", "id": "4096" },
-                { "type": "BlockPageClassifier", "id": "4097" }
-              ]
-            }
-          }
+    
+    {
+      "data": {
+        "type": "classifications",
+        "id": "1134",
+        "attributes": {
+          "status": "up",
+          "statusConfidence": 1.0
         },
-        "included": [ {
-          "type": "StatusCodeClassifier",
-          "id": "4096",
-          "attributes": {
-            "status": "up",
-            "weight": 0.6
+        "relationships": {
+          "classifiers": {
+            "data": [
+              { "type": "StatusCodeClassifier", "id": "4096" },
+              { "type": "BlockPageClassifier", "id": "4097" }
+            ]
           }
-        } , {
-          "type": "BlockPageClassifier",
-          "id": "4097",
-          "attributes": {
-            "status": "up",
-            "weight": 1.0
-          }
-        } ]
-      }
+        }
+      },
+      "included": [ {
+        "type": "StatusCodeClassifier",
+        "id": "4096",
+        "attributes": {
+          "status": "up",
+          "weight": 0.6
+        }
+      } , {
+        "type": "BlockPageClassifier",
+        "id": "4097",
+        "attributes": {
+          "status": "up",
+          "weight": 1.0
+        }
+      } ]
+    }
 
-### Notable classification request attributes
+
+## Notable classification request attributes
 
 This section has notes on attributes which are part of the HAR spec as well as extensions to the HAR spec which classifurlr needs to properly classify request data.
 
-#### log
+### log
 
 The root object of an HTTP Archive. It contains the pages and entities arrays.
 
-#### pages
+### pages
 
 This object represents list of exported pages. In the context of classifurlr, they should all be to the same web page though they can be from different times and ASNs.
 
@@ -220,7 +221,7 @@ Date and time stamp for the beginning of the page load (ISO 8601).
 
 Unique identifier of a page within the log. Entries use it to refer the parent page.
 
-#### entries
+### entries
 
 This object represents an array with all HTTP request & response data relating to a page you wish to classify.
 
@@ -304,7 +305,7 @@ Total number of bytes from the start of the HTTP request message until (and incl
 
 Size of the request body (POST data payload) in bytes.
 
-#### response
+### response
 
 **status**
 
@@ -366,7 +367,7 @@ Any errors encountered on the physical, network, or transport layers during the 
 
 This is a custom extension to the spec and begins with an underscore.
 
-### classification response attributes
+## Classification response attributes
 
 **id**
 
@@ -388,13 +389,13 @@ An individual classifier result will have a status and a weight. The data appear
 
 Classifurlr uses the individual statuses and weights together to determine the overall status and confidence for the classification. 
 
-### Redirect Example
+## Redirect example
 
 This example shows what a HAR with a redirect looks like. There is still a only one page being classified. The first response entity shows a 301 status code and a Location header, pointing to the HTTPS version of the website. Upon following the redirect, the real content comes back. Both entities reference the same page id.
 
 Only pertinent attributes are shown and the baseline page is omitted in this example.
 
-#### HTTP request
+### HTTP request
 
     POST /classify HTTP/1.1
     Content-Type: application/json
@@ -436,110 +437,9 @@ Only pertinent attributes are shown and the baseline page is omitted in this exa
       }
     }
 
-#### HTTP response
+### HTTP response
 
     HTTP/1.1 201 Created
-    Content-Type: application/json
-
-      {
-        "data": {
-          "type": "classifications",
-          "id": "1134",
-          "attributes": {
-            "status": "up",
-            "statusConfidence": 1.0
-          },
-          "relationships": {
-            "classifiers": {
-              "data": [
-                { "type": "StatusCodeClassifier", "id": "4096" },
-                { "type": "BlockPageClassifier", "id": "4097" }
-              ]
-            }
-          }
-        },
-        "included": [ {
-          "type": "StatusCodeClassifier",
-          "id": "4096",
-          "attributes": {
-            "status": "up",
-            "weight": 0.6
-          }
-        } , {
-          "type": "BlockPageClassifier",
-          "id": "4097",
-          "attributes": {
-            "status": "up",
-            "weight": 1.0
-          }
-        } ]
-      }
-
-Classifiers
------------
-
-There are currently two classifiers which Classifurlr uses to determine if a page is up or down.
-
-Each classifier has default weight which can be overridden in requests to /classify (see below).
-
-### Status Code Classifier
-
-**Type**: StatusCodeClassifier
-
-**Default Weight**: 0.6
-
-The Status Code Classifier is entirely based on the status code of the final response after following redirects.
-
-### Block Page Classifier
-
-**Type**: BlockPageClassifier
-
-**Default Weight**: 1.0
-
-The Block Page Classifier is based on comparisons to known block pages and is an implementation of the methods described in this research paper by Georgia Tech and Stony Brook University: https://www.cs.princeton.edu/~bj6/papers/imc2014-blockpage-detection.pdf
-
-Custom weights
---------------
-
-When making a request to /classify, you can override the default weight on any classifier by adding using the classifiers attribute. The classifiers attribute is an array of objects having a classifier name weight. The weight you provide will override the default weight of the given classifier.
-
-In the following example, the request to /classify is, in effect, turning off the BlockPageClassifier by setting its weight to 0.0. Even though the page is clearly a block page, the classified result is that it is available.
-
-### Example
-
-#### HTTP request
-
-    POST /classify HTTP/1.1
-    Content-Type: application/json
-    Accept: application/json
-    
-    {
-      "data": {
-        "type": "classifications",
-        "attributes": {
-          "url": "http://cyber.law.harvard.edu",
-          "responses": [ {
-            "statusCode": 200,
-            "rawResults": "<!DOCTYPE html><html><head><title>The requested page is Forbidden</title></head><body>...</body></html>",
-            "screenshot": "data:image/png;base64,iVBOR...==",
-            "request": {
-              ...
-            }
-          } ],
-          "classifiers": [ {
-            "type": "StatusCodeClassifier",
-            "weight": 1.0
-          }, {
-            "type": "BlockPageClassifier",
-            "weight": 0.0
-          } ]
-        }
-      }
-    }
-
-#### HTTP response
-
-    HTTP/1.1 200 OK
     Content-Type: application/json
 
     {
@@ -548,27 +448,137 @@ In the following example, the request to /classify is, in effect, turning off th
         "id": "1134",
         "attributes": {
           "status": "up",
-          "available": 1.0,
-          "unavailable": 0.0,
-          "blocked": 0.0,
-          "classifiers": [ {
-            "type": "StatusCodeClassifier",
-            "available": 1.0,
-            "unavailable": 0.0,
-            "weight": 1.0
-          }, {
-            "type": "BlockPageClassifier",
-            "blocked": 1.0,
-            "weight": 0.0
-          } ]
+          "statusConfidence": 1.0
+        },
+        "relationships": {
+          "classifiers": {
+            "data": [
+              { "type": "StatusCodeClassifier", "id": "4096" },
+              { "type": "BlockPageClassifier", "id": "4097" }
+            ]
+          }
         }
+      },
+      "included": [ {
+        "type": "StatusCodeClassifier",
+        "id": "4096",
+        "attributes": {
+          "status": "up",
+          "weight": 0.6
+        }
+      } , {
+        "type": "BlockPageClassifier",
+        "id": "4097",
+        "attributes": {
+          "status": "up",
+          "weight": 1.0
+        }
+      } ]
+    }
+
+Classifiers
+===========
+
+There are currently two classifiers which Classifurlr uses to determine if a page is up or down.
+
+Each classifier has default weight which can be overridden in requests to /classify (see below).
+
+## Status code classifier
+
+**Type**: StatusCodeClassifier
+
+**Default Weight**: 0.6
+
+The Status Code Classifier is entirely based on the status code of the final response after following redirects.
+
+## Block page classifier
+
+**Type**: BlockPageClassifier
+
+**Default Weight**: 1.0
+
+The Block Page Classifier is based on comparisons to known block pages and is an implementation of the methods described in this research paper by Georgia Tech and Stony Brook University: https://www.cs.princeton.edu/~bj6/papers/imc2014-blockpage-detection.pdf
+
+Custom weights
+==============
+
+When making a request to /classify, you can override the default weight on any classifier by using its type as a parameter in the query string and the new weight as the value. The weight you provide will override the default weight of the given classifier.
+
+In the following example, the request to /classify is, in effect, turning off the BlockPageClassifier by setting its weight to 0.0. Even though the page is clearly a block page, the classified result is that it is available.
+
+## Example
+
+### HTTP request
+
+    POST /classify?BlockPageClassifier=0.0 HTTP/1.1
+    Content-Type: application/json
+    Accept: application/json
+    
+    {
+      "log": {
+        "pages": [ { "id": "page_1", } ],
+        "entries": [ {
+          "pageref": "page_1",
+          "request": {
+            "method": "GET",
+            "url": "https://cyber.law.harvard.edu/"
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK"
+            "content": {
+              "size": 37120,
+              "mimeType": "text/html",
+              "text": "<!DOCTYPE html><html><head><title>Berkman Klein Center for Internet and society</title></head><body>...</body></html>",
+            }
+          }
+        } ]
       }
+    }
+
+### HTTP response
+
+    HTTP/1.1 200 OK
+    Content-Type: application/json
+    
+    {
+      "data": {
+        "type": "classifications",
+        "id": "1134",
+        "attributes": {
+          "status": "up",
+          "statusConfidence": 1.0
+        },
+        "relationships": {
+          "classifiers": {
+            "data": [
+              { "type": "StatusCodeClassifier", "id": "4096" },
+              { "type": "BlockPageClassifier", "id": "4097" }
+            ]
+          }
+        }
+      },
+      "included": [ {
+        "type": "StatusCodeClassifier",
+        "id": "4096",
+        "attributes": {
+          "status": "up",
+          "weight": 0.6
+        }
+      } , {
+        "type": "BlockPageClassifier",
+        "id": "4097",
+        "attributes": {
+          "status": "down",
+          "weight": 0.0
+        }
+      } ]
     }
 
 Errors
 ------
 
-If a request in invalid or something goes wrong, classifurlr will respond with the appropriate HTTP status code and an error object as per the JSON API spec: http://jsonapi.org/format/#error-objects
+If a request in invalid or something goes wrong, Classifurlr will respond with the appropriate HTTP status code and an error object as per the JSON API spec: http://jsonapi.org/format/#error-objects
 
 ### 400 Bad Request
 
