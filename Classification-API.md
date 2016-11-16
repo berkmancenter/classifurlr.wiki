@@ -374,7 +374,7 @@ The ID of the classification. Set by Classifurlr, it can be used to provide feed
 
 **status**
 
-The status of the request/response data as determined by analyzing the results of individual classifiers. The status attribute is a simplified way to examine a classification as it is a string and will be "up", "down".
+The status of the request/response data as determined by analyzing the results of individual classifiers. The status attribute is a simplified way to examine a classification as it is a string and will be either "up" or "down".
 
 **statusConfidence**
 
@@ -386,13 +386,13 @@ An array of results, one from each classifier queried, which help determine the 
 
 An individual classifier result will have a status and a weight. The data appears in the "included" section of the response. These are set by Classifurlr and used to classify a web response. 
 
-Classifurlr uses the individual statusus and weights together to determine the overall status and confidence for the classification. 
+Classifurlr uses the individual statuses and weights together to determine the overall status and confidence for the classification. 
 
 ### Redirect Example
 
-This example shows what a HAR with a redirect looks like. There is still a single page, the original URL requested. The first response entity shows a 301 status code and a Location header, pointing to the HTTPS version of the website. Upon following the redirect, the real content comes back. Both entities reference the same page id.
+This example shows what a HAR with a redirect looks like. There is still a only one page being classified. The first response entity shows a 301 status code and a Location header, pointing to the HTTPS version of the website. Upon following the redirect, the real content comes back. Both entities reference the same page id.
 
-Only pertinent attributes are shown.
+Only pertinent attributes are shown and the baseline page is omitted in this example.
 
 #### HTTP request
 
@@ -501,7 +501,7 @@ The Block Page Classifier is based on comparisons to known block pages and is an
 Custom weights
 --------------
 
-When making a request to /classify, you can override the default weight on any classifier by using the classifiers attribute. The classifiers attribute is an array of objects having a classifier name weight. The weight you provide will override the default weight of the given classifier.
+When making a request to /classify, you can override the default weight on any classifier by adding using the classifiers attribute. The classifiers attribute is an array of objects having a classifier name weight. The weight you provide will override the default weight of the given classifier.
 
 In the following example, the request to /classify is, in effect, turning off the BlockPageClassifier by setting its weight to 0.0. Even though the page is clearly a block page, the classified result is that it is available.
 
@@ -621,3 +621,4 @@ If a request to classifurlr has valid transaction data but a status cannot be de
     }
 
 > Written with [StackEdit](https://stackedit.io/).
+
