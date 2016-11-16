@@ -576,59 +576,23 @@ In the following example, the request to /classify is, in effect, turning off th
     }
 
 Errors
-------
+======
 
 If a request in invalid or something goes wrong, Classifurlr will respond with the appropriate HTTP status code and an error object as per the JSON API spec: http://jsonapi.org/format/#error-objects
 
-### 400 Bad Request
+## 400 Bad Request
 
-The type and top-level url attributes are required. Also, there must be at least one response object in the responses array. Failure to supply these will result in a 400 Bad Request response and a error object similar to:
+Classifurlr requires that the posted HAR has at least one non-baseline page and that the page has at least one entry with request and response objects. Failure to supply these will result in a 400 Bad Request response and a error object similar to:
 
     {
       "errors": [ {
         "status": "400",
         "title": "Bad Request"
-      }, {
-        "detail": "url attribute is required"
-      }, {
-        "detail": "at least one response object is required"
       } ]
     }
 
-### 500 Internal Server Error
+## 500 Internal Server Error
 
-When an unexpected condition is encountered while attempting to classify transaction data, classifurlr will return a 500 HTTP status code. There is no guaranteed content or content format in the response.
-
-### individual classifier errors
-
-If a request to classifurlr has valid transaction data but a status cannot be determined with enough confidence, classifurlr will return a 501 HTTP status code and a JSON API document containing both a data object and an errors object. The data object will contain information on which classifiers were attempted and, possibly, partial results. It is possible that, at a later date, classifurlr would be able to make a determination given the same transaction data because of new classifiers or better tuned existing classifiers.
-
-    {
-      "data": {
-        "type": "classifications",
-        "id": "1134",
-        "attributes": {
-          "status": "undetermined",
-          "available": 0.0,
-          "unavailable": 0.0,
-          "blockPage": 0.0,
-          "classifiers": [ {
-            "type": "StatusCodeClassifier",
-            "available": 0.0,
-            "unavailable": 0.0,
-            "weight": 0.6
-          }, {
-            "type": "BlockPageClassifier",
-            "blocked": 0.0,
-            "weight": 1.0
-          } ]
-        }
-      },
-      "errors": [ {
-        "source": "StatusCodeClassifier",
-        "detail": "missing status code"
-      } ]
-    }
+When an unexpected condition is encountered while attempting to classify transaction data, Classifurlr will return a 500 HTTP status code. There is no guaranteed content or content format in the response.
 
 > Written with [StackEdit](https://stackedit.io/).
-
