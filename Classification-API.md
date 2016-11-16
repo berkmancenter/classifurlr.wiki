@@ -346,8 +346,6 @@ MIME type of the response text (value of the Content-Type response header). The 
 
 The full HTML of response body if the mimeType is HTML.
 
-This is a custom extension to the spec and begins with an underscore.
-
 **content._screenshot**
 
 Data URI of an image of the rendered response, if available.
